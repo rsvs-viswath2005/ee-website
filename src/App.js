@@ -210,16 +210,13 @@ useEffect(() => {
                     }}
                   >
                     <div className="text-start">
-                      <a href="#CompanySection" className="d-block fw-semibold text-dark text-decoration-none mb-1" onClick={() => setShowAboutMega(false)}>Company</a>
-                      <p className="text-muted mb-0 " style={{ fontSize: '12px' }}>Smart building layouts and passive energy strategies.</p>
+                      <a href="#CompanySection" className="d-block fw-semibold text-dark text-decoration-none mb-1 text-center" onClick={() => setShowAboutMega(false)}>Company</a>
+                      <p className="text-muted mb-0 text-center" style={{ fontSize: '12px' }}>Smart building layouts and passive energy strategies.</p>
                     </div>
+
                     <div className="text-start">
-                      <a href="#TeamSection" className="d-block fw-semibold text-dark text-decoration-none mb-1" onClick={() => setShowAboutMega(false)}>Team</a>
-                      <p className="text-muted mb-0" style={{ fontSize: '12px' }}>Efficient construction with integrated energy systems.</p>
-                    </div>
-                    <div className="text-start">
-                      <a href="#CareerSection" className="d-block fw-semibold text-dark text-decoration-none mb-1" onClick={() => setShowAboutMega(false)}>Career</a>
-                      <p className="text-muted mb-0" style={{ fontSize: '12px' }}>Manage and monitor usage with intelligent analytics.</p>
+                      <a href="#CareerSection" className="d-block fw-semibold text-dark text-decoration-none mb-1 text-center" onClick={() => setShowAboutMega(false)}>Career</a>
+                      <p className="text-muted mb-0 text-center" style={{ fontSize: '12px' }}>Manage and monitor usage with intelligent analytics.</p>
                     </div>
                   </div>
                 )}
