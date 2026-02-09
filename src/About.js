@@ -35,14 +35,14 @@ const About = () => {
               <div className="about-text">
                 <p  style={{ fontSize: '0.9em' }}>
                   At <strong>Elements Energy</strong>, we are reimagining sustainability from the ground up. Not
-                  just energy — but air, water, carbon, and everything in between. We are a
+                  just energy â€” but air, water, carbon, and everything in between. We are a
                   full-stack sustainability platform that helps organizations design smarter spaces,
-                  operate greener systems, and meet their climate goals — without the complexity.
+                  operate greener systems, and meet their climate goals â€” without the complexity.
                 </p>
                 <p style={{ fontSize: '0.9rem' }}>
                   As a climate-tech startup incubated at IIT Madras, our solutions are rooted in
                   deep tech and real-world performance. Much of our platform has been developed
-                  and tested within the IIT Madras Research Park, India’s leading innovation
+                  and tested within the IIT Madras Research Park, Indiaâ€™s leading innovation
                   ecosystem for clean energy.
                 </p>
                 <p style={{ fontSize: '0.9rem' }}>
@@ -54,7 +54,7 @@ const About = () => {
               </div>
 
               <p className="mt-3 last" style={{ fontSize: '0.9rem' }}>
-                Join us in shaping infrastructure that works better — for business, for people, and
+                Join us in shaping infrastructure that works better â€” for business, for people, and
                 for the Earth.
               </p>
 

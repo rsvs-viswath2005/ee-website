@@ -1,9 +1,9 @@
 .app {
   max-width: 1400px;
-  padding: 1.2rem 1.5rem 1.2rem 0;
+  padding: 1.2rem 1.5rem;
   position: relative;
-  margin: 0;
-  left: 80px;
+  margin: 0 auto;
+  left: 0;
 }
 * {
   user-select: text;
@@ -16,7 +16,10 @@
 .section {
   border-radius: 6px;
   padding: 1.2rem;
-  width: 1315px;
+  width: 100%;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
   margin-bottom: 0.8rem; /* tighter spacing between sections */
   transition: all 0.3s ease;
   cursor: default;

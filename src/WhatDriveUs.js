@@ -1,30 +1,13 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import './WhatDriveUs.css';
 
 const WhatDrivesUs = () => {
-  const parallaxRef = useRef(null);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (parallaxRef.current) {
-        const offset = window.scrollY;
-        parallaxRef.current.style.transform = `translate(-50%, ${offset * 0.5}px)`; // Adjust speed
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   return (
     <section className="what-drives-section">
-
+      <div className="what-drives-overlay" />
       <div className="what-drives-container">
-        <div className="heading-column">
-          
-        </div>
-        <div className="firsttext-column ">
-          <h2 className="text-left heading-gradient">What Drives Us<br /></h2>
+        <div className="what-drives-content">
+          <h2 className="text-left heading-gradient">What Drives Us</h2>
           <p>
             Climate change is no longer a distant concern — it's a present, accelerating crisis
             that touches every building, business, and community. From energy shortages to
@@ -49,8 +32,6 @@ const WhatDrivesUs = () => {
 
             
           </p>
-        
-        
         </div>
       </div>
     </section>

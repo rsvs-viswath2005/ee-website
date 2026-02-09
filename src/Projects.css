@@ -1,6 +1,6 @@
 .projects-page {
   background: #f0f4fc;
-  padding: 6rem 8rem;
+  padding: clamp(3rem, 6vw, 6rem) clamp(1.5rem, 5vw, 6rem);
   text-align: center;
   font-family: 'Segoe UI', sans-serif;
   z-index: -1;
@@ -31,7 +31,7 @@
 .project-card {
   background: white;
   border-radius: 45px;
-  width: 600px;
+  width: min(100%, 700px);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
   overflow: hidden;
   text-align: left;
@@ -40,8 +40,9 @@
 }
 /* Smaller vertical cards */
 .project-card.vertical {
-  width: 19rem;
-  height: 23rem;
+  width: min(100%, 19rem);
+  height: auto;
+  min-height: 23rem;
   border: 1.7px solid #000000; /* 2px thick, solid line, dark gray color */
   border-radius: 45px;
 }
@@ -61,7 +62,7 @@
   flex-direction: row;
   width: 100%;
   max-width: 1200px;
-  height: 300px;
+  height: auto;
   border: 1.7px solid #000000; /* 2px thick, solid line, dark gray color */
   border-radius: 45px;
 }
@@ -168,7 +169,8 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  width: 26%;
+  width: fit-content;
+  min-width: 140px;
   font-size: 0.85rem;
   cursor: pointer;
 }
@@ -181,7 +183,8 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  width: 50%;
+  width: fit-content;
+  min-width: 140px;
   font-size: 0.85rem;
   cursor: pointer;
 }

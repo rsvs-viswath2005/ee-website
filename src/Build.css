@@ -1,6 +1,12 @@
 /* Wrapper with horizontal padding */
 .page-wrapper {
-  padding: 0 7.3rem;
+  padding: 0 clamp(1rem, 5vw, 7.3rem);
+}
+
+.page-wrapper .hero-video-section1 {
+  margin-left: calc(-1 * clamp(1rem, 5vw, 7.3rem));
+  margin-right: calc(-1 * clamp(1rem, 5vw, 7.3rem));
+  width: calc(100% + 2 * clamp(1rem, 5vw, 7.3rem));
 }
 
 /* -----------------------------------
@@ -8,11 +14,11 @@
 ------------------------------------ */
 .hero-video-section1 {
   position: relative;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
   overflow: hidden;
-  margin-left: -7.3rem; /* override global padding for full width */
-  margin-right: -7.3rem;
+  margin: 0;
+  border-radius: 0;
 }
 
 .background-video1 {
@@ -37,31 +43,51 @@
 
 .hero-text {
   position: absolute;
-  bottom: 3rem;
-  left: 7.3rem;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   z-index: 2;
   color: white;
   font-family: 'Poppins', sans-serif;
   font-weight: 700;
+  text-align: center;
+  width: 90%;
+  max-width: 1000px;
 }
 
 .hero-text h1 {
   font-size: 2.8rem;
-  line-height: 1.2;
-  margin-bottom: 1rem;
+  line-height: 1.4;
+  margin: 0;
+  letter-spacing: -0.5px;
 }
 
 /* Responsive for hero */
 @media (max-width: 768px) {
   .hero-text {
-    left: 1.5rem;
-    right: 1.5rem;
-    bottom: 2rem;
+    width: 85%;
   }
 
   .hero-text h1 {
     font-size: 1.8rem;
     line-height: 1.3;
+  }
+}
+
+@media (max-width: 576px) {
+  .page-wrapper .hero-video-section1 {
+    margin-left: -1rem;
+    margin-right: -1rem;
+    width: calc(100% + 2rem);
+  }
+
+  .hero-text {
+    width: 90%;
+  }
+
+  .hero-text h1 {
+    font-size: 1.5rem;
+    line-height: 1.25;
   }
 }
 
@@ -74,7 +100,10 @@
   justify-content: space-between;
   gap: 3rem;
   flex-wrap: wrap;
-  margin-top:21px;
+  margin-top: 80px;
+  padding: 60px 0;
+  border-bottom: 2px solid #e8e8e8;
+  background-color: #fff;
 }
 
 .build-text {
@@ -137,18 +166,45 @@
 }
 
 /* -----------------------------------
-   INTEGRATED SOLUTIONS SECTION
+   BUILD SECTION: Integrated Solutions
 ------------------------------------ */
-.integrated-solutions-section {
-  padding: 5rem 7.3rem;
-  background-color: #f6fefc;
+.build-section {
+  padding: 80px 0;
+  margin-top: 80px;
+  background-color: #ffffff;
   text-align: center;
 }
 
+.container {
+  max-width: 1130px;
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
+  text-align: center;
+}
+
+.section-header {
+  margin-bottom: 50px;
+  text-align: center;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
 .section-title {
-  font-size: 1.7rem;
+  font-size: 2rem;
   font-weight: 700;
-  color: #075e4e;
+  color: #000;
+  margin-bottom: 15px;
+  background: linear-gradient(90deg, #00da69 0%, #00ce64 10%, #0195cf 45%, #0164ce 60%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  text-align: center;
+  width: 100%;
 }
 
 .section-title span {
@@ -208,12 +264,74 @@
 }
 
 /* -----------------------------------
-   FEATURES SECTION (Icon, Title, Desc)
+   FEATURES GRID WITHOUT DIVIDERS
 ------------------------------------ */
-.features-section {
-  padding: 3rem 1.5rem;
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
   position: relative;
-  overflow: hidden;
+  margin-top: 3rem;
+}
+
+.feature-item {
+  padding: 2rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.feature-icon-wrapper {
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgb(0, 0, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  color: rgb(0, 0, 0);
+  transition: all 0.3s ease;
+}
+
+/* Responsive features section */
+@media (max-width: 1024px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .feature-item {
+    border-right: none;
+    border-bottom: none;
+    padding: 1.5rem;
+  }
+
+  .feature-title {
+    font-size: 0.95rem;
+  }
+
+  .feature-description {
+    font-size: 0.9rem;
+    padding: 0 1rem;
+  }
+
+  .feature-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+  }
 }
 
 .feature-title {
@@ -233,39 +351,6 @@
   max-width: 500px;
   margin: 0 auto;
 }
-
-.feature-icon-wrapper {
-  width: 80px;
-  height: 80px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgb(0, 0, 0);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 24px;
-  color: rgb(0, 0, 0);
-  transition: all 0.3s ease;
-}
-
-/* Responsive features section */
-@media (max-width: 768px) {
-  .feature-title {
-    font-size: 0.95rem;
-  }
-
-  .feature-description {
-    font-size: 0.9rem;
-    padding: 0 1rem;
-  }
-
-  .feature-icon-wrapper {
-    width: 60px;
-    height: 60px;
-    border-radius: 16px;
-  }
-}
 /* -----------------------------------
    EXTRA RESPONSIVE: PHONES (≤576px)
 ------------------------------------ */
@@ -275,19 +360,8 @@
   }
 
   .hero-video-section1 {
-    margin-left: -1rem;
-    margin-right: -1rem;
-  }
-
-  .hero-text {
-    left: 1rem;
-    right: 1rem;
-    bottom: 1.5rem;
-  }
-
-  .hero-text h1 {
-    font-size: 1.5rem;
-    line-height: 1.25;
+    margin: 0;
+    border-radius: 16px;
   }
 
   .build-text h2 {
@@ -324,8 +398,21 @@
     gap: 1.5rem;
   }
 
-  .features-section {
-    padding: 2.5rem 1rem;
+  .features-grid {
+    grid-template-columns: 1fr;
+    border-left: none;
+    border-top: none;
+    margin-top: 2rem;
+  }
+
+  .feature-item {
+    padding: 1.5rem;
+    border: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  .feature-item:last-child {
+    border-bottom: none;
   }
 
   .feature-icon-wrapper {

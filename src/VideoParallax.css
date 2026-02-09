@@ -40,9 +40,9 @@
 .desktop-frame {
     margin-left: 10px;
     z-index: 1; /* Ensures it's above the background text and overlay */
-    width: 76.7vw; /* Much wider, takes up more viewport width */
+    width: min(90vw, 1200px); /* Much wider, takes up more viewport width */
     max-width: 1200px; /* Increased max width */
-    height: 80vh; /* Set a substantial height */
+    height: min(80vh, 800px); /* Set a substantial height */
     max-height: 800px; /* Max height for larger screens */
     margin-top:-40px;
     background-color: rgb(133, 128, 128); /* The outer white border/casing */
@@ -181,7 +181,7 @@
   font-size: 1rem;
   
   line-height: 1.05;
-  padding-right: 5rem;
+  padding-right: clamp(0rem, 3vw, 5rem);
 }
 
 .bullet-points ul {
@@ -196,9 +196,9 @@
 
 @media (max-width: 1024px) {
   .desktop-frame {
-    width: 90vw;
+    width: min(92vw, 1000px);
     height: 70vh;
-    margin-left: -60px;
+    margin-left: 0;
     border-radius: 16px;
   }
 
@@ -289,7 +289,9 @@
   .background-text {
     font-size: 1.2rem;
     top: 8%;
-    left: 2%;
+    left: 0;
+    width: 100%;
+    text-align: center;
   }
 }
 
@@ -298,9 +300,10 @@
   .background-text {
     font-size: 1rem;
     top: 1%;
-    left: -20px;
-    width: 90%;
+    left: 0;
+    width: 100%;
     white-space: normal; /* allow wrapping */
+    text-align: center;
   }
 }
 

@@ -717,3 +717,10 @@ body {
   background-color: rgba(0, 128, 0, 0.3); /* light green */
   color: #000;
 }
+
+img,
+video,
+iframe {
+  max-width: 100%;
+  height: auto;
+}

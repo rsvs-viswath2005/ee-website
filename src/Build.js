@@ -21,9 +21,7 @@ function Build() {
 
         <div className="hero-text">
           <h1>
-            Renewable Energy <br />
-            Integration for Net-<br />
-            Zero Facilities.
+            Renewable Energy Integration for Net-Zero Facilities.
           </h1>
         </div>
       </section>
@@ -49,7 +47,7 @@ function Build() {
            <section id="features" className="build-section">
         <div className="container">
           <div className="section-header">
-            <h2 className="section-title black">Our Integrated Solutions</h2>
+         <center>   <h2 className="section-title black">Our Integrated Solutions</h2></center>
             <p className="section-description dark" style={{fontSize:'1.1rem', textAlign:'center'}}>
               <br/>Cutting-edge technology that puts you in complete control of your energy future
             </p>

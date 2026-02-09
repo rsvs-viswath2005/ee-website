@@ -5,7 +5,7 @@
 }
 
 body {
-  margin:90px;
+  margin: 0;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
   background-color: #ffffff;
   color: #333333;
@@ -14,26 +14,27 @@ body {
 
 
 .login-container {
-  position: relative; /* so video can be absolutely positioned inside */
+  position: relative;
   margin-top: 0;
   min-height: 100vh;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
   padding: 20px;
-  overflow: hidden; /* prevent video from overflowing */
+  overflow: hidden;
 }
 
 .background-video {
   position: absolute;
-  right: 20px;
-  width: 1050px;
+  left: 5%;
+  width: min(50vw, 700px);
   height: auto;
+  max-height: 100vh;
   object-fit: cover;
- 
-  z-index: 1; /* keep it behind content */
-  /* optional for styling */
+  opacity: 0.8;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .password-wrapper {
@@ -60,19 +61,18 @@ body {
 
 .login-content {
   margin-top: 50px;
-  margin-right: 800px;
+  margin-left: auto;
+  margin-right: 60px;
   display: flex;
-  width: 27%;
-  max-width: 600px;
+  width: min(420px, 92vw);
+  max-width: 420px;
   min-height: 300px;
- /* translucent white */
-backdrop-filter: blur(10px);
--webkit-backdrop-filter: blur(10px); /* Safari support */
-background-color: rgba(255, 255, 255, 0.3); /* adds a faint white tint */
-border-radius: 20px;
-overflow: hidden;
-z-index: 2; /* ensure it's above animated shapes */
-
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  overflow: hidden;
+  z-index: 2;
 }
 
 
@@ -355,53 +355,23 @@ input[type="password"].form-input.error {
 }
 
 /* Mobile styles */
-@media (max-width: 480px) {
-  body {
-    margin: 0; /* Remove huge 90px margin for small screens */
-  }
-
-  .background-video {
-    display: none !important; /* Remove video */
-  }
-
-  .login-container {
-    padding: 10px;
-    height: 100vh;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .login-content {
-    margin: 0;
-    width: 100%;
-    max-width: 350px;
-    min-height: auto;
-    backdrop-filter: none; /* optional: can keep blur if wanted */
-    background-color: rgba(255, 255, 255, 0.95);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-  }
-
-  .login-form-section {
-    padding: 20px;
-    background: transparent;
-  }
-}
-/* Tablets & Phones */
 @media (max-width: 1024px) {
-  body {
-    margin: 0; /* Remove large desktop margin */
-  }
-
-  .background-video {
-    display: none !important; /* Hide video */
-  }
-
   .login-container {
-    padding: 10px;
-    height: 100vh;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    position: relative;
+  }
+
+  .background-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.3;
+    z-index: 0;
   }
 
   .login-content {
@@ -410,12 +380,71 @@ input[type="password"].form-input.error {
     max-width: 400px;
     min-height: auto;
     background-color: rgba(255, 255, 255, 0.95);
-    backdrop-filter: none;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 2;
+  }
+
+  .login-form-section {
+    padding: 30px;
+    background: transparent;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 10px;
+    height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .background-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.25;
+    z-index: 0;
+  }
+
+  .login-content {
+    margin: 0;
+    width: 100%;
+    max-width: 350px;
+    min-height: auto;
+    background-color: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    position: relative;
+    z-index: 2;
   }
 
   .login-form-section {
     padding: 20px;
     background: transparent;
+  }
+
+  .login-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .login-header p {
+    font-size: 0.85rem;
+  }
+
+  .form-group label {
+    font-size: 0.95rem;
+  }
+
+  .login-button {
+    padding: 12px;
+    font-size: 0.95rem;
   }
 }

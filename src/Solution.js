@@ -4,10 +4,10 @@ import './Solution.css';
 
 const Solutions = () => {
   const [hovered, setHovered] = useState(null);
-  const [expandedCard, setExpandedCard] = useState(null);
+  const [activeCard, setActiveCard] = useState(null);
 
   const handleCardClick = (cardName) => {
-    setExpandedCard(prev => (prev === cardName ? null : cardName));
+    setActiveCard(cardName);
   };
 
   const cardData = [
@@ -132,24 +132,52 @@ const Solutions = () => {
                   {card.shortDesc}
 
                   {/* Hint message */}
-                  {expandedCard !== card.name && (
-                    <p style={{
-                      fontStyle: 'italic',
-                      fontSize: '0.85rem',
-                      color: '#555',
-                      marginTop: '0.5rem'
-                    }}>
-                      Click to view more...
-                    </p>
-                  )}
-
-                  {expandedCard === card.name && card.expanded}
+                  <p style={{
+                    fontStyle: 'italic',
+                    fontSize: '0.85rem',
+                    color: '#555',
+                    marginTop: '0.5rem'
+                  }}>
+                    Click to view more...
+                  </p>
                 </div>
               </div>
             </div>
           ))}
         </div>
       </Container>
+
+      {activeCard && (
+        <div className="solution-modal-overlay" onClick={() => setActiveCard(null)}>
+          <div className="solution-modal" onClick={(e) => e.stopPropagation()}>
+            <button
+              className="solution-modal-close"
+              onClick={() => setActiveCard(null)}
+              aria-label="Close"
+            >
+              &times;
+            </button>
+            {cardData
+              .filter(card => card.name === activeCard)
+              .map(card => (
+                <div className="card solution-modal-card" key={card.name}>
+                  <div className="circle-icon text-center">
+                    <img
+                      className="solution-icon is-image"
+                      src={card.defaultImg}
+                      alt={`${card.title} Icon`}
+                    />
+                  </div>
+                  <div className="card-body">
+                    <h3 className="text-center">{card.title}</h3>
+                    {card.shortDesc}
+                    {card.expanded}
+                  </div>
+                </div>
+              ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 };

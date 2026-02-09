@@ -295,14 +295,14 @@
   transform: scale(1.05);
   z-index: 1100; /* Bring to front if overlapping */
 }
-/* 👇 Small tablets & large phones (hide bubbles + image) */
+/* ðŸ‘‡ Small tablets & large phones (hide bubbles + image) */
 @media (max-width: 767px) {
   .bubble-container,
   .responsive-img-wrapper {
     display: none !important;
   }
 }
-/* 👇 Large tablets / small laptops */
+/* ðŸ‘‡ Large tablets / small laptops */
 @media (max-width: 1024px) {
   .bubble-content,
   .bubble-content1,
@@ -317,7 +317,7 @@
   }
 }
 
-/* 👇 Medium tablets */
+/* ðŸ‘‡ Medium tablets */
 @media (max-width: 991px) {
   .bubble-content,
   .bubble-content1,
@@ -332,7 +332,7 @@
   }
 }
 
-/* 👇 Small tablets / large phones */
+/* ðŸ‘‡ Small tablets / large phones */
 @media (max-width: 767px) {
   .bubble-container,
   .responsive-img-wrapper {
